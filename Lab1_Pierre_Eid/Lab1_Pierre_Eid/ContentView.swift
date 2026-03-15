@@ -59,7 +59,9 @@ struct ContentView: View {
                     }
                 }
 
-                Spacer()
+                FeedbackView(symbol: viewModel.feedbackSymbol, color: viewModel.feedbackColor)
+                    .frame(height: 120)
+
                 Spacer()
             }
         }
