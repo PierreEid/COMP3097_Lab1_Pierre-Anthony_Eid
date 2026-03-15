@@ -33,6 +33,7 @@ class GameViewModel: ObservableObject {
     }
 
     func checkAnswer(isPrime: Bool) {
+        timer?.invalidate()
         let correct = PrimeChecker.isPrime(currentNumber)
         if isPrime == correct {
             recordCorrect()
