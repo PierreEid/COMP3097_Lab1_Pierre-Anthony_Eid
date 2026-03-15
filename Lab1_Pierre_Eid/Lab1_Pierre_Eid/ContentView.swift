@@ -70,11 +70,34 @@ struct ContentView: View {
 
                 Spacer()
 
-                HStack {
-                    Text("\(viewModel.totalAttempts)")
-                        .font(.system(size: 18, weight: .medium, design: .monospaced))
-                        .foregroundStyle(Color(red: 0.7, green: 0.5, blue: 1.0))
-                        .shadow(color: .purple.opacity(0.5), radius: 5)
+                HStack(spacing: 30) {
+                    VStack {
+                        Text("Correct")
+                            .font(.system(size: 12, weight: .medium, design: .monospaced))
+                            .foregroundStyle(Color(red: 0.3, green: 1.0, blue: 0.6).opacity(0.8))
+                        Text("\(viewModel.correctCount)")
+                            .font(.system(size: 22, weight: .bold, design: .monospaced))
+                            .foregroundStyle(Color(red: 0.3, green: 1.0, blue: 0.6))
+                            .shadow(color: .green.opacity(0.6), radius: 5)
+                    }
+                    VStack {
+                        Text("Wrong")
+                            .font(.system(size: 12, weight: .medium, design: .monospaced))
+                            .foregroundStyle(Color(red: 1.0, green: 0.4, blue: 0.5).opacity(0.8))
+                        Text("\(viewModel.wrongCount)")
+                            .font(.system(size: 22, weight: .bold, design: .monospaced))
+                            .foregroundStyle(Color(red: 1.0, green: 0.4, blue: 0.5))
+                            .shadow(color: .red.opacity(0.6), radius: 5)
+                    }
+                    VStack {
+                        Text("Round")
+                            .font(.system(size: 12, weight: .medium, design: .monospaced))
+                            .foregroundStyle(Color(red: 0.7, green: 0.5, blue: 1.0).opacity(0.8))
+                        Text("\(viewModel.totalAttempts)")
+                            .font(.system(size: 22, weight: .bold, design: .monospaced))
+                            .foregroundStyle(Color(red: 0.7, green: 0.5, blue: 1.0))
+                            .shadow(color: .purple.opacity(0.6), radius: 5)
+                    }
                 }
                 .padding(.bottom, 30)
             }
