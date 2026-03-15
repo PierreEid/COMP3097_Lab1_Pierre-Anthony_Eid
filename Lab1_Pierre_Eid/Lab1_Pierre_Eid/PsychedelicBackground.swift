@@ -2,6 +2,7 @@ import SwiftUI
 
 struct PsychedelicBackground: View {
     @State private var animationPhase: CGFloat = 0.0
+    @State private var hueShift: Double = 0.0
 
     var body: some View {
         ZStack {
@@ -14,6 +15,7 @@ struct PsychedelicBackground: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
+            .hueRotation(.degrees(hueShift))
 
             ForEach(0..<6, id: \.self) { index in
                 Circle()
@@ -35,11 +37,31 @@ struct PsychedelicBackground: View {
                     )
                     .blendMode(.screen)
             }
+
+            ForEach(0..<3, id: \.self) { index in
+                RoundedRectangle(cornerRadius: 200)
+                    .fill(
+                        LinearGradient(
+                            colors: [
+                                psychedelicColor(for: index + 3).opacity(0.2),
+                                .clear
+                            ],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+                    .frame(width: 300, height: 500)
+                    .rotationEffect(.degrees(animationPhase * 20 + Double(index) * 120))
+                    .blendMode(.overlay)
+            }
         }
         .ignoresSafeArea()
         .onAppear {
             withAnimation(.linear(duration: 8).repeatForever(autoreverses: false)) {
                 animationPhase = .pi * 2
+            }
+            withAnimation(.linear(duration: 12).repeatForever(autoreverses: true)) {
+                hueShift = 45
             }
         }
     }
