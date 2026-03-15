@@ -77,6 +77,13 @@ struct ContentView: View {
                 .padding(.bottom, 30)
             }
         }
+        .alert("Results", isPresented: $viewModel.showResultDialog) {
+            Button("Continue") {
+                viewModel.dismissDialog()
+            }
+        } message: {
+            Text("Correct: \(viewModel.correctCount)\nWrong: \(viewModel.wrongCount)\nTotal: \(viewModel.totalAttempts)")
+        }
     }
 }
 
