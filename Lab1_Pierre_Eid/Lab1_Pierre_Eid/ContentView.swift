@@ -8,6 +8,10 @@ struct ContentView: View {
             PsychedelicBackground()
 
             VStack(spacing: 30) {
+                TimerBarView(timeRemaining: viewModel.timeRemaining)
+                    .padding(.horizontal, 30)
+                    .padding(.top, 20)
+
                 Spacer()
 
                 Text("\(viewModel.currentNumber)")
@@ -63,6 +67,14 @@ struct ContentView: View {
                     .frame(height: 120)
 
                 Spacer()
+
+                HStack {
+                    Text("\(viewModel.totalAttempts)")
+                        .font(.system(size: 18, weight: .medium, design: .monospaced))
+                        .foregroundStyle(Color(red: 0.7, green: 0.5, blue: 1.0))
+                        .shadow(color: .purple.opacity(0.5), radius: 5)
+                }
+                .padding(.bottom, 30)
             }
         }
     }
