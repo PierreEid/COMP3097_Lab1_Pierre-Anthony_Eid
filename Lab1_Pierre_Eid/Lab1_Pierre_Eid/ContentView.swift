@@ -8,6 +8,8 @@ struct ContentView: View {
             PsychedelicBackground()
 
             VStack(spacing: 30) {
+                Spacer()
+
                 Text("\(viewModel.currentNumber)")
                     .font(.system(size: 90, weight: .bold, design: .rounded))
                     .foregroundStyle(
@@ -18,6 +20,47 @@ struct ContentView: View {
                         )
                     )
                     .shadow(color: .purple.opacity(0.8), radius: 15)
+
+                VStack(spacing: 20) {
+                    Button(action: {
+                        viewModel.checkAnswer(isPrime: true)
+                    }) {
+                        Text("Prime")
+                            .font(.system(size: 32, weight: .semibold, design: .serif))
+                            .foregroundStyle(
+                                LinearGradient(
+                                    colors: [
+                                        Color(red: 0.0, green: 1.0, blue: 0.8),
+                                        Color(red: 0.4, green: 1.0, blue: 0.6)
+                                    ],
+                                    startPoint: .leading,
+                                    endPoint: .trailing
+                                )
+                            )
+                            .shadow(color: Color(red: 0.0, green: 1.0, blue: 0.7).opacity(0.7), radius: 10)
+                    }
+
+                    Button(action: {
+                        viewModel.checkAnswer(isPrime: false)
+                    }) {
+                        Text("non Prime")
+                            .font(.system(size: 32, weight: .semibold, design: .serif))
+                            .foregroundStyle(
+                                LinearGradient(
+                                    colors: [
+                                        Color(red: 1.0, green: 0.4, blue: 0.7),
+                                        Color(red: 1.0, green: 0.6, blue: 0.3)
+                                    ],
+                                    startPoint: .leading,
+                                    endPoint: .trailing
+                                )
+                            )
+                            .shadow(color: Color(red: 1.0, green: 0.4, blue: 0.5).opacity(0.7), radius: 10)
+                    }
+                }
+
+                Spacer()
+                Spacer()
             }
         }
     }
