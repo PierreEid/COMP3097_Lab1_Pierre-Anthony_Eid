@@ -24,6 +24,8 @@ struct ContentView: View {
                         )
                     )
                     .shadow(color: .purple.opacity(0.8), radius: 15)
+                    .id(viewModel.currentNumber)
+                    .transition(.scale.combined(with: .opacity))
 
                 VStack(spacing: 20) {
                     Button(action: {
